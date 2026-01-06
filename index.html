@@ -84,10 +84,25 @@
             }
           });
         }
+        function updateYearTexts(){
+          Array.from(document.querySelectorAll('h2')).forEach(function(el){
+            var t=(el.textContent||'').trim();
+            if(/Register\s+for\s+AFSIC\s+2025/i.test(t)){
+              el.textContent=t.replace(/2025/g,'2026');
+            }
+          });
+          Array.from(document.querySelectorAll('p')).forEach(function(el){
+            var t=(el.textContent||'').trim();
+            if(/Early\s+bird\s+registration.*2025/i.test(t)||/Africa\s+Sports\s+Investment\s+Conference\s+2025/i.test(t)){
+              el.textContent=t.replace(/2025/g,'2026');
+            }
+          });
+        }
         function init(){
           replace();
           hide();
-          var mo=new MutationObserver(function(){replace(); hide();});
+          updateYearTexts();
+          var mo=new MutationObserver(function(){replace(); hide(); updateYearTexts();});
           mo.observe(document.body,{childList:true,subtree:true,characterData:true});
           updateCountdown();
           setInterval(updateCountdown,1000);
