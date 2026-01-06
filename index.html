@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏆</text></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AFSIC</title>
+    <script type="module" crossorigin src="/assets/index-BqbhoD7V.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-B5qHzZbp.css">
+  </head>
+  <body class="h-full min-h-screen">
+    <div id="root"></div>
+    <script src="https://cdn.jsdelivr.net/npm/heroui-chat-script@0/dist/index.min.js"></script>
+    <script>
+      (function(){
+        var text='30th & 31st July 2026 | CAPE TOWN, WESTERN CAPE.';
+        var tagline='Conference | Sports Expo | Golf Day';
+        var target=new Date('2026-07-30T00:00:00').getTime();
+        function replace(){
+          ['p','span','div'].forEach(function(sel){
+            document.querySelectorAll(sel).forEach(function(el){
+              var t=(el.textContent||'').trim();
+              if(/30\s+JULY\s+2025/i.test(t)||/SANDTON,\s*JOHANNESBURG/i.test(t)){
+                el.textContent=text;
+                if(el.classList){
+                  if(el.classList.contains('mb-8')){
+                    el.classList.remove('mb-8');
+                    el.classList.add('mb-2');
+                  }
+                  el.classList.add('text-center');
+                }
+                var next=el.nextElementSibling;
+                var exists=next&&next.getAttribute('data-afsic-tagline')==='true';
+                if(!exists){
+                  var p=document.createElement('p');
+                  p.textContent=tagline;
+                  p.className='text-white dark:text-foreground text-sm mt-1 text-center opacity-80';
+                  p.setAttribute('data-afsic-tagline','true');
+                  el.parentNode.insertBefore(p, el.nextSibling);
+                }
+                var registerAnchor=el.parentNode.querySelector('a[href="#register"]');
+                if(registerAnchor){
+                  var container=registerAnchor.parentElement;
+                  if(container&&container.tagName==='DIV'){
+                    container.classList.add('mt-4','md:mt-6');
+                  }
+                }
+              }
+            });
+          });
+        }
+        function updateCountdown(){
+          var grid=document.querySelector('div.flex.justify-center.gap-4');
+          if(!grid) return;
+          var now=Date.now();
+          var diff=Math.max(0,target-now);
+          var days=Math.floor(diff/(1000*60*60*24));
+          var hours=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+          var minutes=Math.floor((diff%(1000*60*60))/(1000*60));
+          var seconds=Math.floor((diff%(1000*60))/1000);
+          function set(label,val){
+            var labels=Array.from(grid.querySelectorAll('div')).filter(function(d){return d.textContent.trim()===label});
+            if(labels.length){
+              var num=labels[0].previousElementSibling;
+              if(num) num.textContent=String(val).padStart(2,'0');
+            }
+          }
+          set('Days',days);
+          set('Hours',hours);
+          set('Minutes',minutes);
+          set('Seconds',seconds);
+        }
+        function hide(){
+          var headings=Array.from(document.querySelectorAll('h2,h3,h4'));
+          var targets=headings.filter(function(n){
+            var t=(n.textContent||'').trim();
+            return /Speakers/i.test(t)||/Presenters/i.test(t)||/Speakers\s*&\s*Presenters/i.test(t)||/Delegate\s*Packages/i.test(t)||/Banking\s*Info/i.test(t)||/Banking\s*Details\s*for\s*Payment/i.test(t);
+          });
+          targets.forEach(function(h){
+            var s=h.closest('section');
+            if(s){s.style.display='none';}
+            else {
+              var c=h.parentElement; if(c){c.style.display='none';}
+            }
+          });
+        }
+        function init(){
+          replace();
+          hide();
+          var mo=new MutationObserver(function(){replace(); hide();});
+          mo.observe(document.body,{childList:true,subtree:true,characterData:true});
+          updateCountdown();
+          setInterval(updateCountdown,1000);
+        }
+        if(document.readyState==='loading'){
+          document.addEventListener('DOMContentLoaded',init);
+        } else {
+          init();
+        }
+      })();
+    </script>
+  </body>
+</html>
